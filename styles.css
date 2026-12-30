@@ -43,7 +43,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   background: #360508;
 }
@@ -1374,17 +1373,25 @@ select {
 .hero-scroll-hint {
   position: relative;
   z-index: 2;
-  margin: 44px auto 0;
+  margin: 40px auto 0;
+  padding: 8px 18px;
+  border-radius: 999px;
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  color: var(--gold-soft);
+  gap: 5px;
+  color: var(--gold);
   text-decoration: none;
-  font-size: 11.5px;
-  letter-spacing: 0.2em;
+  font-size: 11px;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  animation: bob 2.4s ease-in-out infinite;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+  animation: bob 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.hero-scroll-hint:active {
+  transform: scale(0.94);
+  opacity: 0.8;
 }
 
 @keyframes bob {

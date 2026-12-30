@@ -1198,6 +1198,70 @@
     });
   }
 
+  // Cuộn mượt bằng đường cong S-curve mềm mại (tránh cảm giác giật/cứng của scroll mặc định)
+  let smoothScrollRaf = null;
+  function smoothScrollTo(targetEl, duration = 1050) {
+    if (!targetEl) return;
+    stopAutoScroll();
+    if (smoothScrollRaf) cancelAnimationFrame(smoothScrollRaf);
+
+    const startY = window.scrollY;
+    const rect = targetEl.getBoundingClientRect();
+    const targetY = Math.max(0, startY + rect.top - 12);
+    const distance = targetY - startY;
+    if (Math.abs(distance) < 2) return;
+
+    const startTime = performance.now();
+    // Quintic ease-in-out: khởi đầu êm, lướt mượt, phanh dừng mềm mại như nhung
+    const easeInOutQuint = (t) =>
+      t < 0.5 ? 16 * t * t * t * t * t : 1 - Math.pow(-2 * t + 2, 5) / 2;
+
+    function cancelOnUserInput() {
+      if (smoothScrollRaf) {
+        cancelAnimationFrame(smoothScrollRaf);
+        smoothScrollRaf = null;
+      }
+      cleanup();
+    }
+
+    function cleanup() {
+      window.removeEventListener("wheel", cancelOnUserInput);
+      window.removeEventListener("touchstart", cancelOnUserInput);
+    }
+
+    window.addEventListener("wheel", cancelOnUserInput, { passive: true });
+    window.addEventListener("touchstart", cancelOnUserInput, { passive: true });
+
+    function step(now) {
+      const elapsed = now - startTime;
+      const t = Math.min(1, elapsed / duration);
+      window.scrollTo(0, startY + distance * easeInOutQuint(t));
+      if (t < 1) {
+        smoothScrollRaf = requestAnimationFrame(step);
+      } else {
+        smoothScrollRaf = null;
+        cleanup();
+      }
+    }
+
+    smoothScrollRaf = requestAnimationFrame(step);
+  }
+
+  function initSmoothAnchors() {
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener("click", (e) => {
+        const href = link.getAttribute("href");
+        if (!href || href === "#") return;
+        const target = document.querySelector(href);
+        if (!target) return;
+        e.preventDefault();
+        // Khám phá thiệp mời lướt chậm dịu dàng hơn một chút (1250ms)
+        const dur = link.classList.contains("hero-scroll-hint") ? 1250 : 1000;
+        smoothScrollTo(target, dur);
+      });
+    });
+  }
+
   /* ========================================================================
      Boot
      ======================================================================== */
@@ -1209,6 +1273,7 @@
   initRsvp();
   initContactModal();
   initCoverAndHeader();
+  initSmoothAnchors();
   initReveal();
   initRomanticInteractions();
 })();
