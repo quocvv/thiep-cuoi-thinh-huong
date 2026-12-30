@@ -814,12 +814,18 @@
       }, 2200);
     }
 
-    function animateWind() {
+    let lastWindTs = 0;
+
+    function animateWind(ts) {
       if (opened) return;
+      const now = ts || performance.now();
+      const dt = lastWindTs ? Math.min(0.1, (now - lastWindTs) / 1000) : 0.016;
+      lastWindTs = now;
 
       if (isHolding) {
-        progress = Math.min(1, progress + 0.009); // ~1.85s vặn cót
-        if (progress - lastTickProgress >= 0.055) {
+        // Delta-time chuẩn xác: luôn đầy 100% đúng ~1.75 giây trên mọi máy 30fps / 60fps / 120Hz
+        progress = Math.min(1, progress + dt / 1.75);
+        if (progress - lastTickProgress >= 0.065) {
           lastTickProgress = progress;
           playMechanicalWindClick(progress);
           if (stageEl) {
@@ -840,12 +846,13 @@
         }
         rafId = requestAnimationFrame(animateWind);
       } else if (progress > 0) {
-        // Nhả tay sớm -> dây cót tự nhả ngược từ từ
-        progress = Math.max(0, progress - 0.022);
+        // Nhả tay sớm -> dây cót tự nhả ngược mượt theo thời gian thực
+        progress = Math.max(0, progress - dt * 1.15);
         lastTickProgress = progress;
         applyWindVisuals(progress);
         rafId = requestAnimationFrame(animateWind);
       } else {
+        lastWindTs = 0;
         rafId = null;
       }
     }
