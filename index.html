@@ -437,13 +437,18 @@
           </p>
         </div>
 
-        <div id="gallery-grid" class="editorial-gallery"></div>
+        <div id="gallery-grid" class="editorial-gallery is-collapsed-mobile"></div>
+        <div class="gallery-more-wrap">
+          <button id="btn-gallery-more" class="btn-outline-crimson" type="button">
+            Xem tất cả 10 ảnh
+          </button>
+        </div>
       </div>
     </section>
 
-    <!-- ================= 6. ĐỊA ĐIỂM TỔ CHỨC (2 CỘT) ================= -->
+    <!-- ================= 6. ĐỊA ĐIỂM TỔ CHỨC (GỘP TAB NHÀ TRAI / NHÀ GÁI) ================= -->
     <section id="section-location" class="section section-velvet reveal">
-      <div class="container">
+      <div class="container narrow">
         <div class="section-head">
           <p class="eyebrow">VENUE &amp; DIRECTION</p>
           <h2 class="section-title">Địa Điểm Tổ Chức</h2>
@@ -452,7 +457,32 @@
           </div>
         </div>
 
-        <div id="locations-container" class="locations-grid"></div>
+        <div class="location-tabbed-panel stagger-item">
+          <div class="venue-tabs" role="tablist" aria-label="Chọn địa điểm nhà trai hoặc nhà gái">
+            <button class="venue-tab is-active" data-venue="0" role="tab" aria-selected="true" type="button">
+              Nhà trai
+            </button>
+            <button class="venue-tab" data-venue="1" role="tab" aria-selected="false" type="button">
+              Nhà gái
+            </button>
+          </div>
+
+          <div id="location-active-card" class="location-active-card">
+            <h3 id="loc-title" class="location-title"></h3>
+            <p class="location-meta"><strong>Địa chỉ:</strong> <span id="loc-address"></span></p>
+            <p class="location-meta"><strong>Thời gian:</strong> <span id="loc-time"></span></p>
+            <div class="location-map-wrap">
+              <iframe id="loc-iframe" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Bản đồ địa điểm tổ chức"></iframe>
+            </div>
+            <a id="loc-map-link" class="btn-map-link" href="#" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Chỉ đường Google Maps</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 

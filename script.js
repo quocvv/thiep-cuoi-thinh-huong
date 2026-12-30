@@ -254,6 +254,17 @@
       if (!btn) return;
       openLightbox(Number(btn.dataset.index));
     });
+
+    const moreBtn = $("btn-gallery-more");
+    if (moreBtn) {
+      moreBtn.textContent = `Xem tất cả ${cfg.gallery.length} ảnh`;
+      moreBtn.addEventListener("click", () => {
+        const collapsed = grid.classList.toggle("is-collapsed-mobile");
+        moreBtn.textContent = collapsed
+          ? `Xem tất cả ${cfg.gallery.length} ảnh`
+          : "Thu gọn album";
+      });
+    }
   }
 
   function openLightbox(idx) {
@@ -295,32 +306,48 @@
   }
 
   /* ========================================================================
-     5. Locations
+     5. Locations (Unified Tabbed Card: Nhà trai / Nhà gái)
      ======================================================================== */
+  function renderLocationTab(index, animate = false) {
+    const loc = cfg.locations[index] || cfg.locations[0];
+    if (!loc) return;
+
+    const card = $("location-active-card");
+    const apply = () => {
+      $("loc-title").textContent = loc.label;
+      $("loc-address").textContent = loc.address;
+      $("loc-time").textContent = loc.time;
+      const q = encodeURIComponent(loc.embedQuery);
+      $("loc-iframe").src = `https://maps.google.com/maps?q=${q}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+      $("loc-map-link").href = loc.mapLink;
+    };
+
+    if (animate && card) {
+      card.classList.add("is-switching");
+      setTimeout(() => {
+        apply();
+        card.classList.remove("is-switching");
+      }, 160);
+    } else {
+      apply();
+    }
+  }
+
   function renderLocations() {
-    $("locations-container").innerHTML = cfg.locations
-      .map((loc) => {
-        const q = encodeURIComponent(loc.embedQuery);
-        const embedSrc = `https://maps.google.com/maps?q=${q}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
-        return `
-          <article class="location-card">
-            <h3 class="location-title">${escapeHtml(loc.label)}</h3>
-            <p class="location-meta"><strong>Địa chỉ:</strong> ${escapeHtml(loc.address)}</p>
-            <p class="location-meta"><strong>Thời gian:</strong> ${escapeHtml(loc.time)}</p>
-            <div class="location-map-wrap">
-              <iframe src="${embedSrc}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="${escapeHtml(loc.label)}"></iframe>
-            </div>
-            <a class="btn-map-link" href="${loc.mapLink}" target="_blank" rel="noopener noreferrer">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                <circle cx="12" cy="10" r="3"/>
-              </svg>
-              <span>Chỉ đường Google Maps</span>
-            </a>
-          </article>
-        `;
-      })
-      .join("");
+    renderLocationTab(0, false);
+
+    document.querySelectorAll(".venue-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        if (tab.classList.contains("is-active")) return;
+        document.querySelectorAll(".venue-tab").forEach((t) => {
+          t.classList.remove("is-active");
+          t.setAttribute("aria-selected", "false");
+        });
+        tab.classList.add("is-active");
+        tab.setAttribute("aria-selected", "true");
+        renderLocationTab(Number(tab.dataset.venue), true);
+      });
+    });
   }
 
   /* ========================================================================

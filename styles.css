@@ -1435,14 +1435,60 @@ select {
 
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(26px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* Hiệu ứng stagger mượt cho từng phần tử con khi cuộn tới mỗi slide */
+.reveal .eyebrow,
+.reveal .section-title,
+.reveal .section-lead,
+.reveal .families-card,
+.reveal .formal-announcement,
+.reveal .story-media,
+.reveal .story-body,
+.reveal .luxury-panel,
+.reveal .timeline-step,
+.reveal .dresscode-strip,
+.reveal .gallery-tile,
+.reveal .location-tabbed-panel,
+.reveal .interactive-card,
+.reveal .rsvp-panel {
+  opacity: 0;
+  transform: translateY(20px) scale(0.985);
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible .eyebrow { opacity: 1; transform: none; transition-delay: 0.04s; }
+.reveal.is-visible .section-title { opacity: 1; transform: none; transition-delay: 0.1s; }
+.reveal.is-visible .section-lead { opacity: 1; transform: none; transition-delay: 0.16s; }
+.reveal.is-visible .families-card,
+.reveal.is-visible .story-media,
+.reveal.is-visible .luxury-panel:first-child,
+.reveal.is-visible .location-tabbed-panel,
+.reveal.is-visible .interactive-card:first-child,
+.reveal.is-visible .rsvp-panel { opacity: 1; transform: none; transition-delay: 0.18s; }
+
+.reveal.is-visible .formal-announcement,
+.reveal.is-visible .story-body,
+.reveal.is-visible .luxury-panel:last-child,
+.reveal.is-visible .dresscode-strip,
+.reveal.is-visible .interactive-card:last-child { opacity: 1; transform: none; transition-delay: 0.28s; }
+
+.reveal.is-visible .timeline-step:nth-child(1) { opacity: 1; transform: none; transition-delay: 0.12s; }
+.reveal.is-visible .timeline-step:nth-child(2) { opacity: 1; transform: none; transition-delay: 0.2s; }
+.reveal.is-visible .timeline-step:nth-child(3) { opacity: 1; transform: none; transition-delay: 0.28s; }
+.reveal.is-visible .timeline-step:nth-child(4) { opacity: 1; transform: none; transition-delay: 0.36s; }
+
+.reveal.is-visible .gallery-tile { opacity: 1; transform: none; transition-delay: 0.16s; }
+.reveal.is-visible .gallery-tile:nth-child(even) { transition-delay: 0.24s; }
 
 .reveal .gold-divider span {
   transform: scaleX(0);
@@ -2127,51 +2173,111 @@ select {
   filter: brightness(1.04);
 }
 
-/* ==========================================================================
-   6. Locations (Side-by-Side 2 Columns)
-   ========================================================================== */
-
-.locations-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 28px;
+.gallery-more-wrap {
+  display: none;
+  justify-content: center;
+  margin-top: 20px;
 }
 
-@media (min-width: 860px) {
-  .locations-grid {
-    grid-template-columns: repeat(2, 1fr);
+.btn-outline-crimson {
+  padding: 11px 28px;
+  border-radius: 999px;
+  border: 1px solid var(--crimson);
+  background: transparent;
+  color: var(--crimson);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.btn-outline-crimson:hover {
+  background: var(--crimson);
+  color: var(--gold);
+}
+
+@media (max-width: 767px) {
+  .editorial-gallery.is-collapsed-mobile .gallery-tile:nth-child(n + 5) {
+    display: none;
+  }
+
+  .gallery-more-wrap {
+    display: flex;
   }
 }
 
-.location-card {
-  padding: 28px;
+/* ==========================================================================
+   6. Locations (Unified Tabbed Card: Nhà trai / Nhà gái)
+   ========================================================================== */
+
+.location-tabbed-panel {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 26px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--gold-border);
-  background: rgba(44, 4, 6, 0.45);
-  display: flex;
-  flex-direction: column;
+  background: rgba(44, 4, 6, 0.5);
+  box-shadow: var(--shadow-luxury);
+  text-align: center;
+}
+
+.venue-tabs {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-border);
+  background: rgba(28, 3, 5, 0.58);
+  margin-bottom: 22px;
+}
+
+.venue-tab {
+  padding: 8px 26px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.venue-tab.is-active {
+  background: var(--gold);
+  color: #3d0508;
+}
+
+.location-active-card {
+  text-align: left;
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.location-active-card.is-switching {
+  opacity: 0;
+  transform: translateY(6px);
 }
 
 .location-title {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   font-family: var(--font-display);
-  font-size: 26px;
+  font-size: 25px;
   font-weight: 600;
   color: var(--gold);
 }
 
 .location-meta {
-  margin: 3px 0;
+  margin: 4px 0;
   font-size: 14px;
   color: var(--text-soft);
 }
 
 .location-map-wrap {
-  margin: 18px 0;
+  margin: 16px 0 18px;
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--gold-border);
-  height: 240px;
+  height: 250px;
   background: var(--crimson-dark);
 }
 
@@ -2182,11 +2288,11 @@ select {
 }
 
 .btn-map-link {
-  margin-top: auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  width: 100%;
   padding: 12px 20px;
   border-radius: 10px;
   background: var(--ivory);
@@ -2900,7 +3006,99 @@ select {
    ========================================================================== */
 @media (max-width: 768px) {
   .container {
-    padding: 0 18px;
+    padding: 0 16px;
+  }
+
+  .section {
+    padding: 52px 0;
+  }
+
+  .section-head {
+    margin-bottom: 26px;
+  }
+
+  .section-title {
+    font-size: clamp(27px, 7.5vw, 34px);
+  }
+
+  .gold-divider {
+    margin: 10px auto 20px;
+  }
+
+  /* Gọn Family card & Story trên điện thoại */
+  .families-card {
+    padding: 24px 18px;
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+
+  .parent-name {
+    font-size: 20px;
+  }
+
+  .story-split {
+    gap: 28px;
+  }
+
+  .story-arch-wrap {
+    max-width: 300px;
+    aspect-ratio: 4 / 4.4;
+  }
+
+  .story-quote {
+    font-size: 18px;
+    margin-bottom: 20px;
+  }
+
+  .profile-card {
+    padding: 16px;
+    gap: 14px;
+  }
+
+  /* Lịch trình 2x2 gọn gàng trên điện thoại (giảm nửa chiều dài trang) */
+  .timeline-ribbon {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .timeline-step {
+    padding: 16px 10px;
+  }
+
+  .timeline-icon-circle {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 10px;
+  }
+
+  .timeline-time {
+    font-size: 20px;
+  }
+
+  .timeline-title {
+    font-size: 13px;
+  }
+
+  .timeline-wrapper {
+    margin-bottom: 36px;
+  }
+
+  .dresscode-strip {
+    padding: 22px 18px;
+    gap: 16px;
+  }
+
+  .date-calendar-grid {
+    gap: 18px;
+    margin-bottom: 42px;
+  }
+
+  .location-tabbed-panel {
+    padding: 20px 16px;
+  }
+
+  .location-map-wrap {
+    height: 210px;
   }
 
   /* Ngăn iOS Safari tự động phóng to màn hình khi chạm vào ô nhập liệu */
@@ -2970,9 +3168,39 @@ select {
   }
 
   .luxury-panel,
-  .interactive-card,
-  .location-card {
+  .interactive-card {
     padding: 22px 16px;
+  }
+
+  .hero-cta-group {
+    gap: 10px;
+  }
+
+  .hero-cta-group .btn-luxury-gold,
+  .hero-cta-group .btn-luxury-outline {
+    padding: 11px 20px;
+    font-size: 13.5px;
+  }
+
+  /* Ẩn monogram góc trái trên điện thoại để không che trán chú rể & tiêu đề các mục */
+  .floating-monogram {
+    display: none;
+  }
+
+  /* Đẩy khối chữ Hero xuống hẳn dưới 2 khuôn mặt (sau cascade) */
+  .hero-section {
+    padding: 0 0 36px;
+    justify-content: flex-start;
+  }
+
+  .hero-editorial {
+    min-height: auto;
+    padding-top: 47dvh;
+  }
+
+  /* Chừa khoảng trống đáy Footer để nút Thả Tim không che chữ */
+  .site-footer {
+    padding: 20px 16px calc(86px + env(safe-area-inset-bottom));
   }
 }
 
