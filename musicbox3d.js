@@ -15,18 +15,19 @@
 
     const THREE = window.THREE;
 
+    const isMobile = window.innerWidth < 768;
     const scene = new THREE.Scene();
-    const width = container.clientWidth || 440;
-    const height = container.clientHeight || 460;
+    const width = container.clientWidth || (isMobile ? 300 : 440);
+    const height = container.clientHeight || (isMobile ? 250 : 460);
 
     const camera = new THREE.PerspectiveCamera(32, width / height, 0.1, 50);
-    camera.position.set(0, 1.78, 5.85);
+    camera.position.set(0, 1.78, isMobile ? 6.1 : 5.85);
     camera.lookAt(0, 0.94, 0);
 
     let renderer;
     try {
       renderer = new THREE.WebGLRenderer({
-        antialias: true,
+        antialias: !isMobile,
         alpha: true,
         powerPreference: "high-performance",
       });
@@ -34,12 +35,14 @@
       return null;
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.15;
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.enabled = !isMobile;
+    if (!isMobile) {
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    }
 
     container.innerHTML = "";
     renderer.domElement.className = "musicbox-webgl-canvas";
@@ -761,7 +764,8 @@
     // ================= 4. FLOATING GLOWING 3D SPARKLES =================
     const sparkleGeo = new THREE.OctahedronGeometry(0.03, 0);
     const sparkles = [];
-    for (let i = 0; i < 30; i++) {
+    const sparkleCount = isMobile ? 14 : 30;
+    for (let i = 0; i < sparkleCount; i++) {
       const sp = new THREE.Mesh(sparkleGeo, matSparkleGlow);
       const radius = 1.2 + Math.random() * 0.95;
       const angle = Math.random() * Math.PI * 2;

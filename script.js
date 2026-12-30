@@ -1033,8 +1033,12 @@
     resize();
     window.addEventListener("resize", resize);
 
-    // 18 cánh hoa hồng lụa rơi xoay 3D + 22 đốm bokeh vàng champagne
-    const petals = Array.from({ length: 18 }, () => ({
+    const isMobile = window.innerWidth < 768;
+    // Tối ưu số lượng cánh hoa & bokeh cho điện thoại giữ mượt 60fps
+    const petalCount = isMobile ? 10 : 18;
+    const bokehCount = isMobile ? 12 : 22;
+
+    const petals = Array.from({ length: petalCount }, () => ({
       x: Math.random() * window.innerWidth,
       y: Math.random() * window.innerHeight,
       w: 8 + Math.random() * 8,
@@ -1052,7 +1056,7 @@
           : "rgba(196, 48, 66, 0.34)", // Cánh hồng nhung
     }));
 
-    const bokeh = Array.from({ length: 22 }, () => ({
+    const bokeh = Array.from({ length: bokehCount }, () => ({
       x: Math.random() * window.innerWidth,
       y: Math.random() * window.innerHeight,
       r: 1.3 + Math.random() * 2.6,
@@ -1078,41 +1082,43 @@
     }
 
     function draw() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (!document.hidden) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      petals.forEach((p) => {
-        p.swayPhase += 0.015;
-        p.flipPhase += 0.022;
-        p.angle += p.spin;
-        p.y += p.vy;
-        p.x += p.vx + Math.sin(p.swayPhase) * p.swayAmp;
+        petals.forEach((p) => {
+          p.swayPhase += 0.015;
+          p.flipPhase += 0.022;
+          p.angle += p.spin;
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(p.swayPhase) * p.swayAmp;
 
-        if (p.y > canvas.height + 20) {
-          p.y = -20;
-          p.x = Math.random() * canvas.width;
-        }
-        if (p.x > canvas.width + 20) p.x = -20;
-        if (p.x < -20) p.x = canvas.width + 20;
+          if (p.y > canvas.height + 20) {
+            p.y = -20;
+            p.x = Math.random() * canvas.width;
+          }
+          if (p.x > canvas.width + 20) p.x = -20;
+          if (p.x < -20) p.x = canvas.width + 20;
 
-        drawPetal(p);
-      });
+          drawPetal(p);
+        });
 
-      bokeh.forEach((b) => {
-        b.phase += 0.025;
-        b.y += b.vy;
-        b.x += b.vx + Math.sin(b.phase) * 0.15;
+        bokeh.forEach((b) => {
+          b.phase += 0.025;
+          b.y += b.vy;
+          b.x += b.vx + Math.sin(b.phase) * 0.15;
 
-        if (b.y < -10) {
-          b.y = canvas.height + 10;
-          b.x = Math.random() * canvas.width;
-        }
+          if (b.y < -10) {
+            b.y = canvas.height + 10;
+            b.x = Math.random() * canvas.width;
+          }
 
-        const alpha = 0.15 + (Math.sin(b.phase) + 1) * 0.22;
-        ctx.beginPath();
-        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(231, 206, 151, ${alpha.toFixed(2)})`;
-        ctx.fill();
-      });
+          const alpha = 0.15 + (Math.sin(b.phase) + 1) * 0.22;
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(231, 206, 151, ${alpha.toFixed(2)})`;
+          ctx.fill();
+        });
+      }
 
       requestAnimationFrame(draw);
     }

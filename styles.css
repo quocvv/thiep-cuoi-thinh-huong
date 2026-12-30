@@ -45,16 +45,19 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  background: #360508;
 }
 
 body {
   margin: 0;
   font-family: var(--font-body);
   font-variant-numeric: lining-nums;
-  background: var(--crimson-deep);
+  background: #360508;
   color: var(--text-light);
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
   overflow-x: clip;
 }
 
@@ -114,8 +117,8 @@ select {
 /* Nút Thả Tim Chúc Phúc */
 .love-fab {
   position: fixed;
-  right: 22px;
-  bottom: 24px;
+  right: 18px;
+  bottom: max(20px, env(safe-area-inset-bottom));
   z-index: 80;
   display: inline-flex;
   align-items: center;
@@ -2882,6 +2885,55 @@ select {
 .lightbox-close { top: 20px; right: 20px; }
 .lightbox-prev { left: 18px; top: 50%; transform: translateY(-50%); }
 .lightbox-next { right: 18px; top: 50%; transform: translateY(-50%); }
+
+/* ==========================================================================
+   iOS & Android Mobile Fine-Tuning (360px - 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 18px;
+  }
+
+  /* Ngăn iOS Safari tự động phóng to màn hình khi chạm vào ô nhập liệu */
+  input[type="text"],
+  input[type="tel"],
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+
+  /* Giảm tải GPU trên điện thoại (Zalo / Messenger WebView) */
+  .floating-monogram,
+  .side-rail,
+  .love-fab,
+  .ending-glass {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .countdown-row {
+    gap: 6px;
+  }
+
+  .cd-box {
+    min-width: 58px;
+    padding: 9px 4px;
+  }
+
+  .cd-num {
+    font-size: 24px;
+  }
+
+  .ed-day {
+    font-size: 52px;
+  }
+
+  .luxury-panel,
+  .interactive-card,
+  .location-card {
+    padding: 24px 18px;
+  }
+}
 
 .toast {
   position: fixed;
